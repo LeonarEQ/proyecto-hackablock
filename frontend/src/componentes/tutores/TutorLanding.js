@@ -10,7 +10,7 @@ function TutorLanding({ tutor }) {
     <Link to={`/cursos/${id}`}>
       <div className="entrada-tutor-landing">
         <div className="imagen-tutor-landing">
-          <img src={`http://localhost:3036/${foto}`} alt="" />
+          <img src={`https://backend.codigolimpio.es/${foto}`} alt="" />
         </div>
 
         <div className="info-tutor-landing">

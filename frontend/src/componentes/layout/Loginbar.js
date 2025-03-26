@@ -21,7 +21,7 @@ const Header = () => {
           <div className="linea-vertical"></div>
           <div>
             <Link to={'/usuarios/registro'} className="login-registro-link">
-              Registrarse
+              Registrarses
             </Link>
           </div>
         </div>

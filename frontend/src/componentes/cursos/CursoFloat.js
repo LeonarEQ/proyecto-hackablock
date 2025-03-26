@@ -26,11 +26,11 @@ function CursoFloat({ curso }) {
           </div>
         ) : null}
         <div className="imagen-curso">
-          <img src={`http://localhost:3036/${imagen}`} alt="" />
+          <img src={`https://backend.codigolimpio.es/${imagen}`} alt="" />
         </div>
 
         <div className="avatar-curso">
-          <img src={`http://localhost:3036/${avatar}`} alt="" />
+          <img src={`https://backend.codigolimpio.es/${avatar}`} alt="" />
         </div>
         <div className="tutor-curso">
           <p>{tutor}</p>

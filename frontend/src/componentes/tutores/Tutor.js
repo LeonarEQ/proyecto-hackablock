@@ -21,7 +21,7 @@ function Tutor({ tutor }) {
   return (
     <Link to={`/tutores/${id}`} className="entrada-tutor">
       <div className="imagen-tutor">
-        <img src={`http://localhost:3036/${foto}`} alt="" />
+        <img src={`https://backend.codigolimpio.es/${foto}`} alt="" />
       </div>
       <div className="info-tutor">
         <span className="nombre-tutor">

@@ -44,7 +44,7 @@ function Tutor() {
 
         <div className="info-tutor-info">
           <div className="imagen-tutor-info">
-            <img src={`http://localhost:3036/${avatar}`} alt="" />
+            <img src={`https://backend.codigolimpio.es/${avatar}`} alt="" />
           </div>
           <div className="datos-tutor-info">
             <span className="nombre-tutor-info">

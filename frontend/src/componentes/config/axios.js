@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const urlAxios = axios.create({
-  baseURL: 'http://localhost:3036',
+  baseURL: 'https://backend.codigolimpio.es',
 });
 
 export default urlAxios;
