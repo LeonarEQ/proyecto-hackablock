@@ -1,4 +1,25 @@
-/* Contenedor principal */
+/* Página de tutores */
+.pagina-tutores {
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.contenido-tutores {
+  width: 100%;
+  max-width: 1000px;
+  list-style: none;
+  margin: 2rem auto 25%;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+/* Tarjeta de tutor */
 .tutor-card {
   display: flex;
   flex-direction: column;
@@ -20,7 +41,6 @@
   box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
 }
 
-/* Imagen */
 .tutor-image img {
   width: 120px;
   height: 120px;
@@ -30,7 +50,6 @@
   border: 2px solid #f2f2f2;
 }
 
-/* Info */
 .tutor-info {
   text-align: center;
   color: #444;
@@ -45,7 +64,32 @@
   margin-bottom: 0.3rem;
 }
 
-/* Responsive */
+/* Filtros */
+.tutor-filtros-top {
+  width: 100%;
+  max-width: 1050px;
+  height: 50px;
+  margin: 0 auto 2rem;
+  background-color: #0f6ad7;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.tutor-ordenar-por {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #f0f0f0;
+}
+
+.tutor-ordenar-por select {
+  border-radius: 6px;
+  height: 30px;
+  padding: 0 0.5rem;
+}
+
 @media (max-width: 768px) {
   .tutor-card {
     width: 180px;
