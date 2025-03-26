@@ -1,10 +1,16 @@
 import React, { useContext } from 'react';
-import { CRMContext } from '../../context/CRMContext';
-import { withRouter } from 'react-router-dom';
 import { Link } from 'react-router-dom';
+import { CRMContext } from '../../context/CRMContext';
 
-const Header = () => {
-  const [auth] = useContext(CRMContext);
+const Loginbar: React.FC = () => {
+  const context = useContext(CRMContext);
+
+if (!context) {
+  throw new Error('Loginbar must be used within a CRMProvider');
+}
+
+const [auth] = context;
+
 
   return (
     <header>
@@ -12,7 +18,7 @@ const Header = () => {
         <div className="loginbar">
           <div>
             <Link
-              to={'/usuarios/iniciar-sesion'}
+              to="/usuarios/iniciar-sesion"
               className="login-registro-link"
             >
               Login
@@ -20,8 +26,8 @@ const Header = () => {
           </div>
           <div className="linea-vertical"></div>
           <div>
-            <Link to={'/usuarios/registro'} className="login-registro-link">
-              Registrarses
+            <Link to="/usuarios/registro" className="login-registro-link">
+              Registrarse
             </Link>
           </div>
         </div>
@@ -32,4 +38,4 @@ const Header = () => {
   );
 };
 
-export default withRouter(Header);
+export default Loginbar;

@@ -17,30 +17,34 @@ import SerTutor from './componentes/tutores/SerTutor';
 import EditarTutor from './componentes/tutores/EditarTutor';
 import CambioTutor from './componentes/tutores/CambioTutor';
 
+import { CRMProvider } from './context/CRMContext';
+
 const App: React.FC = () => {
   return (
     <Router>
-      <Fragment>
-        <Loginbar />
-        <Header />
+      <CRMProvider>
+        <Fragment>
+          <Loginbar />
+          <Header />
 
-        <Switch>
-          <Route exact path="/tutores" component={Tutores} />
-          <Route exact path="/usuarios/registro" component={RegistroUsuario} />
-          <Route exact path="/usuarios/editar/:id" component={EditarUsuario} />
-          <Route exact path="/usuarios/cambio-tutor/:id" component={CambioTutor} />
-          <Route exact path="/tutores/editar/:id" component={EditarTutor} />
-          <Route exact path="/usuarios/editar/:id" component={Editarperfil} />
-          <Route exact path="/" component={Landing} />
-          <Route exact path="/cursos" component={Cursos} />
-          <Route exact path="/cursos/:id" component={CursoInfo} />
-          <Route exact path="/tutores/:id" component={TutorInfo} />
-          <Route exact path="/usuarios/iniciar-sesion" component={Login} />
-          <Route exact path="/ser-tutor" component={SerTutor} />
-        </Switch>
+          <Switch>
+            <Route exact path="/tutores" component={Tutores} />
+            <Route exact path="/usuarios/registro" component={RegistroUsuario} />
+            <Route exact path="/usuarios/editar/:id" component={EditarUsuario} />
+            <Route exact path="/usuarios/cambio-tutor/:id" component={CambioTutor} />
+            <Route exact path="/tutores/editar/:id" component={EditarTutor} />
+            <Route exact path="/usuarios/editar/:id" component={Editarperfil} />
+            <Route exact path="/" component={Landing} />
+            <Route exact path="/cursos" component={Cursos} />
+            <Route exact path="/cursos/:id" component={CursoInfo} />
+            <Route exact path="/tutores/:id" component={TutorInfo} />
+            <Route exact path="/usuarios/iniciar-sesion" component={Login} />
+            <Route exact path="/ser-tutor" component={SerTutor} />
+          </Switch>
 
-        <Footer />
-      </Fragment>
+          <Footer />
+        </Fragment>
+      </CRMProvider>
     </Router>
   );
 };

@@ -1,18 +1,17 @@
-
 .footer-contenedor {
   position: absolute;
-  height: 210px;
-  width: 100%;
-  display: flex;
   bottom: 0;
-
-  background-color: rgb(0, 0, 0);
+  width: 100%;
+  height: 210px;
+  display: flex;
+  background-color: #000;
   margin-top: 50px;
 }
 
+/* Bloque redes + navegación + ser tutor */
 .redes-nav-sertutor {
-  width: 100%;
   position: absolute;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -20,6 +19,7 @@
   margin-bottom: 5px;
 }
 
+/* Menú central */
 .menu-footer {
   display: flex;
   flex-direction: column;
@@ -41,6 +41,12 @@
   color: rgb(224, 224, 224);
 }
 
+/* Bloque "Ser tutor" */
+.nav-sertutor {
+  display: flex;
+  flex-direction: column;
+}
+
 .link-menu-sertutor {
   color: rgb(203, 203, 203);
   font-size: 1.6rem;
@@ -52,6 +58,7 @@
   color: khaki;
 }
 
+/* Enlace de términos */
 .link-terminos-condiciones {
   color: rgb(125, 125, 125);
   font-size: 1.4rem;
@@ -63,23 +70,22 @@
 .link-terminos-condiciones:hover {
   color: rgb(224, 224, 224);
 }
+
+/* Logo */
 .logo-footer {
   font-size: 3rem;
   margin: 0 5.5rem 2rem;
   color: rgb(122, 122, 122);
 }
 
-.nav-sertutor {
-  display: flex;
-  flex-direction: column;
-}
-
+/* Copyright */
 .link-copyright {
+  position: absolute;
   margin-top: 65px;
   margin-left: 10px;
   color: rgb(101, 101, 101);
-  position: absolute;
 }
+
 .link-copyright p {
   margin-left: -1.5rem;
 }

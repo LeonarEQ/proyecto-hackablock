@@ -5,25 +5,26 @@ export interface AuthState {
   auth: boolean;
 }
 
-type CRMContextType = [AuthState, Dispatch<SetStateAction<AuthState>>];
+export type CRMContextType = [
+  AuthState,
+  Dispatch<SetStateAction<AuthState>>
+];
 
-const CRMContext = createContext<CRMContextType | undefined>(undefined);
+export const CRMContext = createContext<CRMContextType | undefined>(undefined);
 
 interface CRMProviderProps {
   children: React.ReactNode;
 }
 
-const CRMProvider: React.FC<CRMProviderProps> = ({ children }) => {
-  const [auth, setAuth] = useState<AuthState>({
+export const CRMProvider: React.FC<CRMProviderProps> = ({ children }) => {
+  const [auth, guardarAuth] = useState<AuthState>({
     token: '',
     auth: false,
   });
 
   return (
-    <CRMContext.Provider value={[auth, setAuth]}>
+    <CRMContext.Provider value={[auth, guardarAuth]}>
       {children}
     </CRMContext.Provider>
   );
 };
-
-export { CRMContext, CRMProvider };

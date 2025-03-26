@@ -1,40 +1,55 @@
 import React, { useContext, useEffect, useState, Fragment } from 'react';
+import { useHistory } from 'react-router-dom';
 import urlAxios from '../config/axios';
 import { CRMContext } from '../../context/CRMContext';
-import { withRouter } from 'react-router-dom';
 import Navegacion from './Navegacion';
 import Editarperfil from './Editarperfil';
 
-const Header = (props) => {
-  const [usuario, guardarUsuario] = useState({});
-  const [auth, guardarAuth] = useContext(CRMContext);
+interface User {
+  avatar?: string;
+  [key: string]: any;
+}
+
+const Header: React.FC = () => {
+  const context = useContext(CRMContext);
+
+  if (!context) {
+    throw new Error('Header must be used within a CRMProvider');
+  }
+
+  const [auth, setAuth] = context;
+  const [usuario, setUsuario] = useState<User>({});
   const [isShown, setIsShown] = useState(false);
+  const history = useHistory();
+
   const userId = localStorage.getItem('userId');
 
   useEffect(() => {
-    if (auth.token !== '') {
+    if (auth.token !== '' && userId) {
       const consultarAPI = async () => {
-        const usuarioConsulta = await urlAxios.get(`/api/users/${userId}`, {
-          headers: { authorization: `Bearer ${auth.token}` },
-        });
-        guardarUsuario(usuarioConsulta.data);
+        try {
+          const usuarioConsulta = await urlAxios.get(`/api/users/${userId}`, {
+            headers: { authorization: `Bearer ${auth.token}` },
+          });
+          setUsuario(usuarioConsulta.data);
+        } catch (error) {
+          console.error('Error al consultar usuario:', error);
+        }
       };
       consultarAPI();
-    } else {
     }
   }, [auth.token, userId]);
 
   const cerrarSesion = () => {
-    guardarAuth({
+    setAuth({
       token: '',
       auth: false,
     });
     localStorage.clear();
     setIsShown(false);
-    props.history.push('/usuarios/iniciar-sesion');
+    history.push('/usuarios/iniciar-sesion');
   };
 
-  const { avatar } = usuario;
   return (
     <Fragment>
       <header>
@@ -46,8 +61,8 @@ const Header = (props) => {
               <ul className="avatar-vertical">
                 <li>
                   <img
-                    src={`/images/${avatar}`}
-                    alt=""
+                    src={`/images/${usuario.avatar}`}
+                    alt="avatar usuario"
                     onMouseEnter={() => setIsShown(true)}
                   />
                 </li>
@@ -59,8 +74,11 @@ const Header = (props) => {
                     <div>
                       <Editarperfil />
                     </div>
-                    <div className="perfil-cerrarsesion" onClick={cerrarSesion}>
-                      Cerrar sesion
+                    <div
+                      className="perfil-cerrarsesion"
+                      onClick={cerrarSesion}
+                    >
+                      Cerrar sesión
                     </div>
                   </li>
                 )}
@@ -73,4 +91,4 @@ const Header = (props) => {
   );
 };
 
-export default withRouter(Header);
+export default Header;

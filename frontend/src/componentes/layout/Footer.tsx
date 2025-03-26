@@ -1,15 +1,21 @@
-import React, { Fragment, useContext } from 'react';
+import React, { useContext, Fragment } from 'react';
 import { Link } from 'react-router-dom';
-import { CRMContext } from '../../context/CRMContext';
+import { CRMContext, CRMContextType } from '../../context/CRMContext';
 import './Footer.css';
 import Contacto from './Contacto';
 import Redesociales from './Redesociales';
 
-function Footer() {
-  const userId = localStorage.getItem('userId');
-  /*const roledude = localStorage.getItem('role');*/
+const Footer: React.FC = () => {
+  const context = useContext(CRMContext);
 
-  const [auth] = useContext(CRMContext);
+  if (!context) {
+    throw new Error('Footer must be used within a CRMProvider');
+  }
+
+  const [auth] = context;
+
+  const userId = localStorage.getItem('userId');
+
   window.onbeforeunload = function () {
     window.scrollTo(0, 0);
   };
@@ -25,27 +31,15 @@ function Footer() {
               <Redesociales />
             </div>
             <div className="menu-footer">
-              <Link to={'/'} className="link-menu-footer">
-                Inicio
-              </Link>
-              <Link to={'/tutores'} className="link-menu-footer">
-                Tutores
-              </Link>
-              <Link to={'/cursos'} className="link-menu-footer">
-                Cursos
-              </Link>
-              <Link to={'/contactos'} className="link-menu-footer">
-                Contacto
-              </Link>
+              <Link to={'/'} className="link-menu-footer">Inicio</Link>
+              <Link to={'/tutores'} className="link-menu-footer">Tutores</Link>
+              <Link to={'/cursos'} className="link-menu-footer">Cursos</Link>
+              <Link to={'/contactos'} className="link-menu-footer">Contacto</Link>
             </div>
-
             <div className="nav-sertutor">
               <div>
                 {auth.auth ? (
-                  <Link
-                    to={`/usuarios/cambio-tutor/${userId}`}
-                    className="link-menu-sertutor"
-                  >
+                  <Link to={`/usuarios/cambio-tutor/${userId}`} className="link-menu-sertutor">
                     SER TUTOR
                   </Link>
                 ) : (
@@ -55,10 +49,7 @@ function Footer() {
                 )}
               </div>
               <div>
-                <Link
-                  to={'/terminos-y-condiciones'}
-                  className="link-terminos-condiciones"
-                >
+                <Link to={'/terminos-y-condiciones'} className="link-terminos-condiciones">
                   Términos y condiciones
                 </Link>
               </div>
@@ -71,6 +62,6 @@ function Footer() {
       </footer>
     </Fragment>
   );
-}
+};
 
 export default Footer;
