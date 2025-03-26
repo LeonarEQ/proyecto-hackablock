@@ -1,14 +1,16 @@
 import React from 'react';
-import { Link, withRouter } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
-function Editarperfil() {
+const Editarperfil: React.FC = () => {
   const userId = localStorage.getItem('userId');
-  const roledude = localStorage.getItem('role');
+  const role = localStorage.getItem('role');
   const condition = 'student';
+
+  if (!userId) return null;
 
   return (
     <div>
-      {roledude === condition ? (
+      {role === condition ? (
         <Link to={`/usuarios/editar/${userId}`} className="perfil-cerrarsesion">
           Editar perfil
         </Link>
@@ -19,6 +21,6 @@ function Editarperfil() {
       )}
     </div>
   );
-}
+};
 
-export default withRouter(Editarperfil);
+export default Editarperfil;

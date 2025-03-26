@@ -1,7 +1,7 @@
 import React from 'react';
 import './Redesociales.css';
 
-function Redesociales() {
+const Redesociales: React.FC = () => {
   return (
     <div className="contenedor-redesociales">
       <div className="circle">
@@ -21,6 +21,6 @@ function Redesociales() {
       </div>
     </div>
   );
-}
+};
 
 export default Redesociales;
