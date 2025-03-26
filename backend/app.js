@@ -1,51 +1,29 @@
 require('dotenv').config();
 const path = require('path');
-/*const fs = require('fs');*/
 const express = require('express');
-/*const multer = require('multer');*/
-const routes = require('./routes');
-/*const { v4: uuidv4 } = require('uuid');*/
-
 const cors = require('cors');
-const { pool } = require('./infrastructure/database');
-
-const { PORT } = process.env;
-
-const staticPath = path.resolve(__dirname, 'static');
+const routes = require('./routes');
 
 const app = express();
 
+app.set('trust proxy', 1);
+
 app.use(express.json());
+
+const staticPath = path.resolve(__dirname, 'static');
 app.use(express.static(staticPath));
+app.use(express.static('uploads'));
 
 app.use(cors());
 
 app.use('/', routes());
 
-app.use(express.static('uploads'));
-
-/*const upload = multer({
-  storage: multer.diskStorage({
-    destination: function (req, file, cb) {
-      const { userId } = req.params;
-      const folder = path.join(__dirname, `images/${userId}/`);
-      fs.mkdirSync(folder, { recursive: true });
-
-      cb(null, folder);
-    },
-    filename: function (req, file, cb) {
-      cb(null, uuidv4() + path.extname(file.originalname));
-    },
-  }),
-  limits: {
-    fileSize: 10 * 1024 * 1024,
-  },
-});*/
-
-app.use(async (err, req, res, next) => {
-  const status = err.isJoi ? 400 : err.status || 500;
-  res.status(status);
-  res.send({ resultado: 'ERROR', error: err.message });
+app.use((err, req, res, next) => {
+  const status = err?.isJoi ? 400 : err?.status || 500;
+  res.status(status).send({ resultado: 'ERROR', error: err.message });
 });
 
-app.listen(PORT, () => console.log(`Escuchando en el puerto ${PORT}`));
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Escuchando en el puerto ${PORT}`);
+});
