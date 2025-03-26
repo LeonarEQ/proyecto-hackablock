@@ -2,8 +2,8 @@ import React, { Fragment, useState, useContext, useEffect } from 'react';
 import urlAxios from '../config/axios';
 import { CRMContext } from '../../context/CRMContext';
 import { withRouter } from 'react-router-dom';
-import { makeStyles } from '@material-ui/core/styles';
-import Modal from '@material-ui/core/Modal';
+import { makeStyles } from '@mui/styles';
+import { Modal } from '@mui/material';
 
 import './EditarUsuario.css';
 

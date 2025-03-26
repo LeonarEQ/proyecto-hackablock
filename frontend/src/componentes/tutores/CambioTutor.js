@@ -3,8 +3,8 @@ import urlAxios from '../config/axios';
 import { CRMContext } from '../../context/CRMContext';
 import { withRouter } from 'react-router-dom';
 import { Link } from 'react-router-dom';
-import { makeStyles } from '@material-ui/core/styles';
-import Modal from '@material-ui/core/Modal';
+import { makeStyles } from '@mui/styles';
+import { Modal } from '@mui/material';
 
 import sertutor2 from '../../images/sertutor2.jpg';
 import './SerTutor.css';

@@ -17,7 +17,7 @@ const Navegacion = () => {
           </div>
           <nav className="menu-items">
             <Link to={'/'} className="link-menu">
-              Inicio2
+              inicio
             </Link>
             <Link to={'/tutores'} className="link-menu">
               Tutores

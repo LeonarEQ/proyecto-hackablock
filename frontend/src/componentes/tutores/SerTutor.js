@@ -2,8 +2,8 @@ import { React, Fragment, useState, useEffect } from 'react';
 import urlAxios from '../config/axios';
 import sertutor1 from '../../images/sertutor1.jpeg';
 import { Link } from 'react-router-dom';
-import { makeStyles } from '@material-ui/core/styles';
-import Modal from '@material-ui/core/Modal';
+import { makeStyles } from '@mui/styles';
+import { Modal } from '@mui/material';
 import './SerTutor.css';
 
 function getModalStyle() {
