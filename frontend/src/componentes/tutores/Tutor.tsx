@@ -1,9 +1,13 @@
 import React from 'react';
-
 import { Link } from 'react-router-dom';
 import './tutores.css';
+import { TutorType } from '../../types/tutor';
 
-function Tutor({ tutor }) {
+interface TutorProps {
+  tutor: TutorType;
+}
+
+const Tutor: React.FC<TutorProps> = ({ tutor }) => {
   const {
     id,
     nombre,
@@ -21,7 +25,7 @@ function Tutor({ tutor }) {
   return (
     <Link to={`/tutores/${id}`} className="entrada-tutor">
       <div className="imagen-tutor">
-        <img src={`https://backend.codigolimpio.es/${foto}`} alt="" />
+        <img src={`https://backend.codigolimpio.es/${foto}`} alt={`${nombre} ${apellido}`} />
       </div>
       <div className="info-tutor">
         <span className="nombre-tutor">
@@ -43,6 +47,6 @@ function Tutor({ tutor }) {
       </div>
     </Link>
   );
-}
+};
 
 export default Tutor;

@@ -1,37 +1,23 @@
-import React, { useEffect, useState, Fragment, ChangeEvent } from 'react';
+import React, { useEffect, useState, Fragment } from 'react';
 import urlAxios from '../config/axios';
 import Tutor from './Tutor';
+import { withRouter } from 'react-router-dom';
+import { TutorType } from '../../types/tutor';
 
-interface TutorType {
-  id: number;
-  nombre: string;
-  apellido: string;
-  foto: string;
-  profesion: string;
-  valoracion: number;
-  precio: number;
-  categoria: string;
-  [key: string]: any;
-}
-
-const Tutores: React.FC = () => {
-  const [tutores, setTutores] = useState<TutorType[]>([]);
-  const [ordenar, setOrdenar] = useState<{ value?: string }>({});
+function Tutores() {
+  const [tutores, guardarTutores] = useState<TutorType[]>([]);
+  const [ordenar, guardarOrdenar] = useState<{ value?: string }>({});
 
   useEffect(() => {
     const consultarAPI = async () => {
-      try {
-        const response = await urlAxios.get<TutorType[]>('/api/teachers');
-        setTutores(response.data);
-      } catch (error) {
-        console.error('Error al cargar tutores:', error);
-      }
+      const tutoresConsulta = await urlAxios.get('/api/teachers');
+      guardarTutores(tutoresConsulta.data);
     };
     consultarAPI();
   }, []);
 
-  const ordenarPor = (e: ChangeEvent<HTMLSelectElement>) => {
-    setOrdenar({
+  const ordenarPor = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    guardarOrdenar({
       ...ordenar,
       [e.target.name]: e.target.value,
     });
@@ -56,10 +42,6 @@ const Tutores: React.FC = () => {
     list.sort((a, b) => (a.categoria > b.categoria ? 1 : -1));
   }
 
-  window.onbeforeunload = function () {
-    window.scrollTo(0, 0);
-  };
-
   return (
     <Fragment>
       <main className="pagina-tutores">
@@ -83,6 +65,6 @@ const Tutores: React.FC = () => {
       </main>
     </Fragment>
   );
-};
+}
 
-export default Tutores;
+export default withRouter(Tutores);
