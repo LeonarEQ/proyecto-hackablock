@@ -1,7 +1,6 @@
-/* Página de tutores */
 .pagina-tutores {
-  flex-direction: column;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   height: 100%;
@@ -10,16 +9,15 @@
 .contenido-tutores {
   width: 100%;
   max-width: 1000px;
-  list-style: none;
   margin: 2rem auto 25%;
   padding: 0;
+  list-style: none;
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 2rem;
 }
 
-/* Tarjeta de tutor */
 .tutor-card {
   display: flex;
   flex-direction: column;
@@ -29,16 +27,16 @@
   border: 1px solid #ddd;
   border-radius: 10px;
   padding: 1rem;
-  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  cursor: pointer;
   width: 240px;
   min-height: 320px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
 }
 
 .tutor-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
 .tutor-image img {
@@ -64,17 +62,16 @@
   margin-bottom: 0.3rem;
 }
 
-/* Filtros */
 .tutor-filtros-top {
   width: 100%;
   max-width: 1050px;
   height: 50px;
   margin: 0 auto 2rem;
+  padding: 0 1rem;
   background-color: #0f6ad7;
   box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
   display: flex;
   align-items: center;
-  padding: 0 1rem;
 }
 
 .tutor-ordenar-por {
@@ -85,9 +82,9 @@
 }
 
 .tutor-ordenar-por select {
-  border-radius: 6px;
   height: 30px;
   padding: 0 0.5rem;
+  border-radius: 6px;
 }
 
 @media (max-width: 768px) {
