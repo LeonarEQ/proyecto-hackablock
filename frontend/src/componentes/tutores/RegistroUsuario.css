@@ -1,3 +1,18 @@
+.container-registro {
+  display: flex;
+  row-gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  border-radius: 0.5rem;
+  justify-content: center;
+  margin: 5% auto 20%;
+  width: 600px;
+  height: 400px;
+  background-color: rgb(250, 250, 250);
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 2px 0px;
+  text-align: center;
+}
+
 .container-registro input[type='text'],
 input[type='email'] {
   width: 350px;
@@ -9,6 +24,7 @@ input[type='email'] {
   box-sizing: border-box;
   font-size: 1.5rem;
 }
+
 .container-registro input[type='password'] {
   width: 350px;
   border-radius: 0.3rem;
@@ -35,65 +51,18 @@ button:hover {
   opacity: 0.8;
 }
 
-.boton-crear-cuenta:disabled {
-  opacity: 0.4;
+.boton-crear-cuenta {
+  font-size: 1.5rem;
 }
 
-.container-registro {
-  display: flex;
-  row-gap: 20px;
-  flex-wrap: wrap;
-  align-items: center;
-  border-radius: 0.5rem;
-  justify-content: center;
-  margin: 5% auto 20%;
-  width: 600px;
-  height: 400px;
-  background-color: rgb(250, 250, 250);
-  box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 2px 0px;
-  text-align: center;
+.boton-crear-cuenta:disabled {
+  opacity: 0.4;
 }
 
 .container-registro form {
   display: flex;
   flex-direction: column;
   row-gap: 5px;
-}
-
-form h2 {
-  margin: 10px auto;
-}
-
-.font-user {
-  position: relative;
-}
-
-.font-user i {
-  position: absolute;
-  left: 15px;
-  top: 22px;
-  color: rgb(180, 180, 180);
-}
-.font-mail {
-  position: relative;
-}
-
-.font-email i {
-  position: absolute;
-  left: 15px;
-  top: 22px;
-  color: rgb(180, 180, 180);
-}
-
-.font-password {
-  position: relative;
-}
-
-.font-password i {
-  position: absolute;
-  left: 15px;
-  top: 22px;
-  color: rgb(180, 180, 180);
 }
 
 .titulo-form-crear {
@@ -104,8 +73,31 @@ form h2 {
   text-align: center;
 }
 
-.boton-crear-cuenta {
-  font-size: 1.5rem;
+.font-user,
+.font-mail,
+.font-password {
+  position: relative;
+}
+
+.font-user i,
+.font-email i,
+.font-password i {
+  position: absolute;
+  left: 15px;
+  top: 22px;
+  color: rgb(180, 180, 180);
+}
+
+.contraseña-terminos {
+  display: flex;
+  justify-content: space-around;
+}
+
+.checkbox-link {
+  align-self: center;
+  font-size: 1.3rem;
+  margin-left: -15px;
+  color: rgb(137, 137, 137);
 }
 
 .contraseña-olvidada {
@@ -121,10 +113,6 @@ form h2 {
   color: rgb(137, 137, 137);
 }
 
-.contraseña-terminos {
-  display: flex;
-  justify-content: space-around;
-}
 .registrado-iniciarsesion {
   display: flex;
   justify-content: space-between;
@@ -135,13 +123,6 @@ form h2 {
 .link-iniciarsesion {
   font-weight: 500;
   font-size: 1.3rem;
-  color: rgb(137, 137, 137);
-}
-
-.checkbox-link {
-  align-self: center;
-  font-size: 1.3rem;
-  margin-left: -15px;
   color: rgb(137, 137, 137);
 }
 
@@ -164,6 +145,14 @@ form h2 {
   justify-content: center;
   align-items: center;
 }
+
+.fa-window-close::before {
+  color: rgb(255, 255, 255);
+  position: absolute;
+  top: 10%;
+  left: 94%;
+}
+
 @keyframes fadeIn {
   0% {
     opacity: 0;
@@ -172,11 +161,4 @@ form h2 {
     visibility: visible;
     opacity: 1;
   }
-}
-
-.fa-window-close::before {
-  color: rgb(255, 255, 255);
-  position: absolute;
-  top: 10%;
-  left: 94%;
 }
