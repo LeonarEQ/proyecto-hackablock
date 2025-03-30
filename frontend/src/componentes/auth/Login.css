@@ -1,26 +1,3 @@
-
-.container-login input[type='text'],
-input[type='password'] {
-  width: 100%;
-  border-radius: 0.3rem;
-  padding: 12px 40px;
-  margin: 8px 0;
-  display: inline-block;
-  border: 1px solid #ccc;
-  box-sizing: border-box;
-  font-size: 1.5rem;
-}
-.container-login input[type='password'] {
-  width: 100%;
-  border-radius: 0.3rem;
-  padding: 12px 40px;
-  margin: 8px 0;
-  display: inline-block;
-  border: 1px solid #ccc;
-  box-sizing: border-box;
-  font-size: 1.5rem;
-}
-
 .container-login {
   display: flex;
   row-gap: 20px;
@@ -36,52 +13,46 @@ input[type='password'] {
   box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 2px 0px;
 }
 
+.container-login input[type='text'],
+.container-login input[type='password'] {
+  width: 100%;
+  border-radius: 0.3rem;
+  padding: 12px 40px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  font-size: 1.5rem;
+}
+
 .container form {
   display: flex;
   flex-direction: column;
   row-gap: 5px;
 }
 
-.fontuser {
-  position: relative;
-}
-.fontuser i {
-  position: absolute;
-  left: 15px;
-  top: 22px;
-  color: rgb(180, 180, 180);
-}
-.fa-eye:before {
-  position: relative;
-  left: 31rem;
-  color: rgb(180, 180, 180);
-}
-.fa-eye-slash:before {
-  position: relative;
-  left: 31rem;
-  color: rgb(180, 180, 180);
-}
-
+.fontuser,
+.fontpassword,
 .fontemail {
   position: relative;
 }
-.fontemail i {
-  position: absolute;
-  left: 15px;
-  top: 22px;
-  color: rgb(180, 180, 180);
-}
 
-.fontpassword {
-  position: relative;
-}
-
+.fontuser i,
+.fontemail i,
 .fontpassword i {
   position: absolute;
   left: 15px;
   top: 22px;
   color: rgb(180, 180, 180);
 }
+
+.fa-eye:before,
+.fa-eye-slash:before {
+  position: relative;
+  left: 31rem;
+  color: rgb(180, 180, 180);
+}
+
 .titulo-form {
   font-family: var(--fontTexto);
   color: var(--grisOscuro);
@@ -111,12 +82,10 @@ input[type='password'] {
   color: #3e3e3e;
 }
 
-/*ALERTA*/
-
 .container-alerta-login {
   font-size: 1.5rem;
   line-height: 1.5rem;
-  color: rgb(255, 255, 255);
+  color: white;
   top: 19.7%;
   left: 40.5%;
   text-align: center;
@@ -132,6 +101,7 @@ input[type='password'] {
   justify-content: center;
   align-items: center;
 }
+
 @keyframes fadeIn {
   0% {
     opacity: 0;
@@ -143,39 +113,38 @@ input[type='password'] {
 }
 
 .fa-window-close::before {
-  color: rgb(255, 255, 255);
+  color: white;
   position: absolute;
   top: 10%;
   left: 94%;
   cursor: pointer;
 }
 
-/*MODAL*/
+.creado,
+.cambios {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
 .creado {
   margin-top: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
 }
+
 .cambios {
   margin-top: 35px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
 }
+
+.creado h1,
 .cambios h1 {
   margin-top: 19px;
-  font-size: 2rem;;
+  font-size: 2rem;
 }
+
 .fa-check-circle {
   font-size: 6rem;
   color: #4caf50;
-}
-.creado h1 {
-  margin-top: 19px;
-  font-size: 2rem;
 }
 
 .boton-modal {
@@ -192,4 +161,3 @@ input[type='password'] {
   transition-duration: 0.4s;
   cursor: pointer;
 }
-
