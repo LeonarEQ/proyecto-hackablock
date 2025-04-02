@@ -1,120 +1,333 @@
-/* Layout principal */
+/* ============================
+   LAYOUT GENERAL
+============================ */
 .pagina-cursos {
   display: flex;
-  gap: 1.5rem;
-  padding: 1rem;
-  background-color: #f9f9f9;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  margin-bottom: 25%;
 }
 
-/* Sidebar de filtros */
-.filtros {
-  width: 250px;
-  background: #fff;
-  padding: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
-  font-size: 0.95rem;
-  color: #333;
-  flex-shrink: 0;
+.filtros form {
+  background-color: #fff;
+  width: 155px;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  padding: 0 1.5rem 1.5rem;
+  line-height: 1.4;
 }
 
-.filtros p {
-  font-weight: 600;
-  margin: 1rem 0 0.5rem;
-  color: #222;
+.filtros form p {
+  font-weight: 800;
+  width: 155px;
+  padding: 0 1.5rem;
 }
 
-.filtros label,
-.filtros span {
-  margin-left: 0.4rem;
-  font-size: 0.9rem;
-  color: #444;
+.contenido-cursos {
+  width: 850px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
 }
 
-.filtros input {
-  cursor: pointer;
+/* ============================
+   CARD CURSO
+============================ */
+.entrada {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  position: relative;
+  height: fit-content;
+  list-style: none;
 }
 
-.boton-aplicar-filtros,
-.boton-quitar-filtros {
-  display: block;
+.imagen-curso img {
   width: 100%;
-  padding: 0.6rem;
-  border: none;
-  border-radius: 6px;
+  height: auto;
+  display: block;
+}
+
+.avatar-curso img {
+  display: block;
+  margin: -6rem auto 0;
+  width: 40%;
+  height: 40%;
+  object-fit: contain;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.tutor-curso {
+  font-size: smaller;
+  color: rgb(136, 136, 136);
+  text-align: center;
+}
+
+.titulo-curso {
+  color: rgb(87, 87, 87);
+  font-size: small;
+  text-align: center;
+}
+
+.linea-horizontal {
+  margin: 0.5rem;
+  border: 1px solid rgb(168, 168, 168);
+}
+
+.nivel-valoracion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nivel p {
+  margin: 0;
+  padding-left: 0.5rem;
+  color: rgb(208, 208, 208);
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.valoracion-curso {
+  margin-right: 0.3rem;
+  text-align: right;
+}
+
+.vistas-comentarios-precios {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 3rem;
+  padding: 1rem;
+}
+
+.precio-curso {
+  color: grey;
+  font-size: 1.9rem;
+}
+
+.precio-curso-gratis {
+  color: grey;
+  font-size: 1.9rem;
+  text-decoration: line-through;
+}
+
+.gratis {
+  background-color: rgb(255, 186, 58);
+  width: 60px;
+  height: 20px;
+  border-radius: 3px;
+  position: absolute;
+  top: 2.5%;
+  right: 3.5%;
+  padding: 1rem;
+  z-index: 3;
+}
+
+.gratis span {
+  display: inline-block;
+  color: #fff;
+  font-weight: 800;
   font-size: 0.9rem;
-  font-weight: bold;
-  margin-top: 0.8rem;
-  cursor: pointer;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: normal;
+}
+
+/* ============================
+   ICONOS Y COLORES
+============================ */
+.amarilla {
+  color: rgb(248, 203, 1);
+}
+
+.fa-users {
+  font-size: large;
+}
+
+.far {
+  color: rgb(248, 203, 1);
+}
+
+.checked {
+  color: #ffd600;
+}
+
+.unchecked {
+  color: #9e9e9e;
+}
+
+.pagina-cursos p {
+  font-size: 1.7rem;
+}
+
+/* ============================
+   FILTROS
+============================ */
+.filtros-top {
+  background-color: #0f6ad7;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+  margin-bottom: 2rem;
+  padding: 0.2rem;
 }
 
 .boton-aplicar-filtros {
-  background-color: #0f6ad7;
-  color: white;
+  background-color: rgb(149, 186, 255);
+  color: #fff;
+  font-size: 1.2rem;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  height: 30px;
+  border-radius: 0.3rem;
 }
 
 .boton-aplicar-filtros:hover {
-  background-color: #0d5abb;
+  background-color: #0f6ad7;
 }
 
 .boton-quitar-filtros {
-  background-color: #ff6b6b;
-  color: white;
+  background-color: #ffa1a1;
+  color: #fff;
+  font-size: 1.2rem;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  height: 30px;
+  margin: 8px 0;
+  border-radius: 0.3rem;
+  text-align: center;
 }
 
 .boton-quitar-filtros:hover {
-  background-color: #e55c5c;
-}
-
-/* Contenedor principal de cursos */
-.cursos-filtros-top {
-  flex: 1;
-}
-
-/* Top ordenar */
-.filtros-top {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  margin-bottom: 1rem;
-  background: #0f6ad7;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  color: white;
-}
-
-.ordenar-por p {
-  margin: 0;
-  margin-right: 0.5rem;
-  font-weight: bold;
+  background-color: #f55454;
 }
 
 .ordenar-por select {
-  padding: 0.3rem;
-  border-radius: 4px;
-  border: none;
+  height: 30px;
+  border-radius: 6px;
+  color: rgb(61, 61, 61);
 }
 
-/* Grid de cursos */
-.contenido-cursos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 1rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.ordenar-por p {
+  display: inline-block;
+  margin: 0 1rem;
+  color: rgb(240, 240, 240);
+  font-size: 1.5rem;
 }
 
-/* Curso card */
-.course-card {
+/* ============================
+   CURSOS LANDING
+============================ */
+.entrada-cursos-landing {
   background-color: #fff;
   border: 1px solid #ccc;
-  list-style: none;
-  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.15);
-  transition: transform 0.2s ease-in-out;
-  cursor: pointer;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  position: relative;
+  height: fit-content;
 }
 
-.course-card:hover {
-  transform: translateY(-4px);
+.contenido-cursos-landing {
+  width: 1100px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 3rem;
+  row-gap: 3rem;
+}
+
+/* ============================
+   ALERTAS
+============================ */
+.container-alerta-resultados {
+  font-family: 'Raleway', sans-serif;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: lighter;
+  position: relative;
+  margin: 20% auto;
+  width: 500px;
+  height: 300px;
+  color: #fff;
+  background-color: #e77f84;
+  border-radius: 2px;
+  text-align: left;
+  animation: fadeIn 0.5s forwards;
+  opacity: 0.8;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.container-alerta-resultados p {
+  margin: -12px 0 0 1rem;
+  padding: 0;
+}
+
+.fa-exclamation-circle {
+  font-size: 4rem;
+  margin: 1rem 0 0 1rem;
+  text-align: left;
+}
+
+/* ============================
+   RESPONSIVE
+============================ */
+@media screen and (min-width: 480px) {
+  .contenido-cursos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+  .entrada {
+    flex: 0 1 calc(50% - 1rem);
+  }
+
+  .contenido-cursos-landing {
+    flex-wrap: wrap;
+  }
+  .entrada-cursos-landing {
+    flex: 0 1 calc(50% - 2rem);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .entrada {
+    flex: 0 1 calc(33% - 1.5rem);
+  }
+  .entrada-cursos-landing {
+    flex: 0 1 calc(26% - 2rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .contenido-cursos-landing {
+    width: 480px;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    transform: scale(0.9);
+    position: relative;
+  }
+}
+
+/* Animación */
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { visibility: visible; opacity: 1; }
 }

@@ -1,9 +1,28 @@
+// Curso.tsx
 import React from 'react';
 import { Link } from 'react-router-dom';
-
 import './Cursos.css';
 
-function Curso({ curso }) {
+export interface CursoType {
+  id: string | number;
+  tutor: string;
+  titulo: string;
+  avatar: string;
+  imagen: string;
+  nivel: string;
+  valoracion: number;
+  valor: string;
+  precio: number | string;
+  n_visitas: number;
+  comentario: number;
+  fecha_creacion: string; // 👈 agregado para ordenar por fecha
+}
+
+interface CursoProps {
+  curso: CursoType;
+}
+
+const Curso: React.FC<CursoProps> = ({ curso }) => {
   const {
     tutor,
     titulo,
@@ -26,10 +45,10 @@ function Curso({ curso }) {
         </div>
       ) : null}
       <div className="imagen-curso">
-        <img src={`https://backend.codigolimpio.es/${imagen}`} alt="" />
+        <img src={`https://backend.codigolimpio.es/${imagen}`} alt={titulo} />
       </div>
       <div className="avatar-curso">
-        <img src={`https://backend.codigolimpio.es/${avatar}`} alt="" />
+        <img src={`https://backend.codigolimpio.es/${avatar}`} alt={tutor} />
       </div>
       <div className="tutor-curso">
         <p>{tutor}</p>
@@ -71,6 +90,6 @@ function Curso({ curso }) {
       </div>
     </Link>
   );
-}
+};
 
 export default Curso;

@@ -1,17 +1,7 @@
 import React, { useEffect, useState, Fragment, useCallback } from 'react';
 import urlAxios from '../config/axios';
-import Curso from './Curso';
+import Curso, { CursoType } from './Curso';
 import './Cursos.css';
-
-interface CursoType {
-  id: number;
-  titulo: string;
-  fecha_creacion: string;
-  n_visitas: number;
-  valoracion: number;
-  precio: number;
-  [key: string]: any;
-}
 
 const Cursos: React.FC = () => {
   const [cursos, setCursos] = useState<CursoType[]>([]);
@@ -34,7 +24,7 @@ const Cursos: React.FC = () => {
   useEffect(() => {
     const consultarAPI = async () => {
       try {
-        const { data } = await urlAxios.get('/api/courses/');
+        const { data } = await urlAxios.get<CursoType[]>('/api/courses/');
         setCursos(data);
       } catch (err) {
         console.error('Error al obtener cursos:', err);
@@ -53,7 +43,7 @@ const Cursos: React.FC = () => {
       });
 
       try {
-        const { data } = await urlAxios.get('/api/courses', { params });
+        const { data } = await urlAxios.get<CursoType[]>('/api/courses', { params });
         setCursos(data);
       } catch (err) {
         console.error('Error al filtrar cursos:', err);
