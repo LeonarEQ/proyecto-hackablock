@@ -1,8 +1,7 @@
-import { React, Fragment, useState, useEffect } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import urlAxios from '../config/axios';
 import sertutor1 from '../../images/sertutor1.jpeg';
 import { Link } from 'react-router-dom';
-import { makeStyles } from '@mui/styles';
 import { Modal } from '@mui/material';
 import './SerTutor.css';
 
@@ -17,27 +16,11 @@ function getModalStyle() {
   };
 }
 
-const useStyles = makeStyles((theme) => ({
-  paper: {
-    position: 'absolute',
-    width: 450,
-    height: 200,
-    backgroundColor: theme.palette.background.paper,
-    boxShadow: theme.shadows[0],
-    padding: theme.spacing(2, 4, 3),
-  },
-}));
-
-function SerTutor(props) {
+const SerTutor: React.FC = () => {
   const [modalStyle] = useState(getModalStyle);
   const [open, setOpen] = useState(false);
+  const [newerror, setError] = useState<string | null>(null);
 
-  const classes = useStyles();
-
-  const handleClose = () => {
-    setOpen(false);
-  };
-  const [newerror, setError] = useState(null);
   const [tutor, guardarTutor] = useState({
     nombre: '',
     email: '',
@@ -55,29 +38,34 @@ function SerTutor(props) {
     avatar: 'avatardefault.png',
   });
 
-  const actualizarState = (e) => {
+  const handleClose = () => setOpen(false);
+
+  const actualizarState = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >
+  ) => {
     guardarTutor({
       ...tutor,
       [e.target.name]: e.target.value,
     });
   };
 
-  const agregarTutor = (e) => {
+  const agregarTutor = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-
-    urlAxios
-      .post('api/users/register', tutor)
-      .then(() => {
-        setOpen(true);
-      })
-      .catch(function (error) {
-        setError(error.response.data.error);
-      });
+    try {
+      await urlAxios.post('api/users/register', tutor);
+      setOpen(true);
+    } catch (error: any) {
+      setError(error.response?.data?.error || 'Error inesperado');
+    }
   };
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
   return (
     <Fragment>
       {newerror && (
@@ -85,12 +73,12 @@ function SerTutor(props) {
           {newerror}
         </div>
       )}
-      <Modal open={open} onClose={() => handleClose()}>
-        <div style={modalStyle} className={classes.paper}>
+      <Modal open={open} onClose={handleClose}>
+        <div style={modalStyle} className="paper-modal">
           <div className="creado">
             <i className="fas fa-check-circle"></i>
             <h1>TUTOR creado con éxito.</h1>
-            <Link to={'/usuarios/iniciar-sesion'} className="boton-modal">
+            <Link to="/usuarios/iniciar-sesion" className="boton-modal">
               Login
             </Link>
           </div>
@@ -101,13 +89,13 @@ function SerTutor(props) {
         <p>
           Rellena el siguiente formulario con tus datos personales y
           profesionales, luego de que revisemos tu perfil nos pondremos en
-          contacto contigo para que en caso de ser aprobado te pasaremos tus
-          contrato que deberás leer detenidamente y luego firmar, bienvenido
-          futuro tutor de HACKABLOCK.
+          contacto contigo para que en caso de ser aprobado te pasaremos tu
+          contrato. Bienvenido futuro tutor de HACKABLOCK.
         </p>
-        <img src={sertutor1} alt="" />
+        <img src={sertutor1} alt="Registro tutor" />
 
         <form onSubmit={agregarTutor}>
+          {/* ---------------- DATOS PERSONALES ---------------- */}
           <fieldset className="datos-personales">
             <legend> DATOS PERSONALES</legend>
             <div className="datos-personales-blocks">
@@ -224,6 +212,8 @@ function SerTutor(props) {
               </div>
             </div>
           </fieldset>
+
+          {/* ---------------- FORMACIÓN ACADÉMICA ---------------- */}
           <fieldset className="datos-personales">
             <legend>FORMACIÓN ACADÉMICA</legend>
             <div className="datos-personales-blocks">
@@ -261,6 +251,8 @@ function SerTutor(props) {
               </div>
             </div>
           </fieldset>
+
+          {/* ---------------- PERFIL TUTOR ---------------- */}
           <fieldset className="perfil-tutor">
             <legend>PERFIL TUTOR</legend>
             <div className="perfil-tutor-block">
@@ -269,7 +261,6 @@ function SerTutor(props) {
                 <textarea
                   name="biografia"
                   className="form-biografia"
-                  type="text"
                   onChange={actualizarState}
                 />
               </label>
@@ -365,28 +356,34 @@ function SerTutor(props) {
               </label>
             </div>
           </fieldset>
+
+          {/* ---------------- DOCUMENTOS ---------------- */}
           <fieldset className="perfil-tutor">
             <legend>DOCUMENTOS SUSTENTATORIOS</legend>
             <div className="documentos">
               <span>
                 Adjunta los documentos que sustenten la información descrita.
-                <br></br>
+                <br />
                 Archivos en formato: (pdf, jpg, png) y con un peso máximo de
                 10MB.
               </span>
-              <button className="boton-buscar">BUSCAR ARCHIVOS</button>
+              <button type="button" className="boton-buscar">
+                BUSCAR ARCHIVOS
+              </button>
               <span>
                 <input type="checkbox" />
                 Estoy de acuerdo con los{' '}
                 <span className="negrita">términos y condiciones</span>
               </span>
-              <button className="boton-enviar">ENVIAR</button>
+              <button type="submit" className="boton-enviar">
+                ENVIAR
+              </button>
             </div>
           </fieldset>
         </form>
       </div>
     </Fragment>
   );
-}
+};
 
 export default SerTutor;
