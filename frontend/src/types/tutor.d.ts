@@ -10,4 +10,5 @@ export interface TutorType {
   pais: string;
   profesion: string;
   precio: number;
+  valoracion: number;
 }

@@ -1,10 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './Cursos.css';
-import { Course } from '../../types';
+import { CursoType } from '../../types/curso';
 
 interface CursoLandingProps {
-  curso: Course;
+  curso: CursoType;
 }
 
 const CursoLanding: React.FC<CursoLandingProps> = ({ curso }) => {
@@ -23,59 +23,59 @@ const CursoLanding: React.FC<CursoLandingProps> = ({ curso }) => {
   } = curso;
 
   return (
-    <Link to={`/cursos/${id}`} className="course-card">
-      {valor === 'gratis' && (
-        <div className="course-badge">
+    <Link to={`/cursos/${id}`} className="entrada-cursos-landing">
+      {valor === 'gratis' ? (
+        <div className="gratis">
           <span>{valor}</span>
         </div>
-      )}
+      ) : null}
 
-      <div className="course-image">
+      <div className="imagen-curso">
         <img src={`https://backend.codigolimpio.es/${imagen}`} alt={titulo} />
       </div>
 
-      <div className="course-avatar">
+      <div className="avatar-curso">
         <img src={`https://backend.codigolimpio.es/${avatar}`} alt={tutor} />
       </div>
 
-      <div className="course-tutor">
+      <div className="tutor-curso">
         <p>{tutor}</p>
       </div>
 
-      <div className="course-title">
+      <div className="titulo-curso">
         <h3>{titulo}</h3>
       </div>
 
-      <div className="divider"></div>
+      <div className="linea-horizontal"></div>
 
-      <div className="course-meta">
-        <div className="course-level">
+      <div className="nivel-valoracion">
+        <div className="nivel">
           <p>{nivel}</p>
         </div>
-        <div className="course-rating">
+        <div className="valoracion-curso">
           {Array.from({ length: valoracion }, (_, i) => (
-            <i key={i} className="fa fa-star star" aria-hidden="true"></i>
+            <i key={i} className="fa fa-star amarilla" aria-hidden="true"></i>
           ))}
         </div>
       </div>
 
-      <div className="course-footer">
-        <div>
+      <div className="vistas-comentarios-precios">
+        <div className="titulo-curso">
           <p>
             <i className="fas fa-users" /> {n_visitas}
           </p>
         </div>
-        <div>
+        <div className="titulo-curso">
           <p>
             <i className="fas fa-comments" /> {comentario}
           </p>
         </div>
         {valor === 'gratis' ? (
-          <div className="course-price-discount">
+          <div className="precio-curso-gratis">
             <p>€{precio}</p>
           </div>
         ) : (
-          <div className="course-price">
+          <div className="precio-curso">
             <p>€{precio}</p>
           </div>
         )}

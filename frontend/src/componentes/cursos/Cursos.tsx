@@ -1,6 +1,7 @@
 import React, { useEffect, useState, Fragment, useCallback } from 'react';
 import urlAxios from '../config/axios';
-import Curso, { CursoType } from './Curso';
+import Curso from './Curso';
+import { CursoType } from '../../types/curso';
 import './Cursos.css';
 
 const Cursos: React.FC = () => {
