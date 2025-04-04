@@ -13,7 +13,6 @@ const Footer: React.FC = () => {
   }
 
   const [auth] = context;
-
   const userId = localStorage.getItem('userId');
 
   window.onbeforeunload = function () {
@@ -22,40 +21,43 @@ const Footer: React.FC = () => {
 
   return (
     <Fragment>
-      <footer>
-        <div className="footer-contenedor">
+      <footer className="footer-contenedor">
+        {/* Bloque azul */}
+        <div className="bloque-contacto">
           <Contacto />
-          <div className="redes-nav-sertutor">
+        </div>
+
+        {/* Footer negro */}
+        <div className="redes-nav-sertutor">
+          <div>
+            <div className="logo-footer">HACKABLOCK</div>
+            <Redesociales />
+          </div>
+          <div className="menu-footer">
+            <Link to={'/'} className="link-menu-footer">Inicio</Link>
+            <Link to={'/tutores'} className="link-menu-footer">Tutores</Link>
+            <Link to={'/cursos'} className="link-menu-footer">Cursos</Link>
+            <Link to={'/contactos'} className="link-menu-footer">Contacto</Link>
+          </div>
+          <div className="nav-sertutor">
             <div>
-              <div className="logo-footer">HACKABLOCK</div>
-              <Redesociales />
-            </div>
-            <div className="menu-footer">
-              <Link to={'/'} className="link-menu-footer">Inicio</Link>
-              <Link to={'/tutores'} className="link-menu-footer">Tutores</Link>
-              <Link to={'/cursos'} className="link-menu-footer">Cursos</Link>
-              <Link to={'/contactos'} className="link-menu-footer">Contacto</Link>
-            </div>
-            <div className="nav-sertutor">
-              <div>
-                {auth.auth ? (
-                  <Link to={`/usuarios/cambio-tutor/${userId}`} className="link-menu-sertutor">
-                    SER TUTOR
-                  </Link>
-                ) : (
-                  <Link to={'/ser-tutor'} className="link-menu-sertutor">
-                    SER TUTOR
-                  </Link>
-                )}
-              </div>
-              <div>
-                <Link to={'/terminos-y-condiciones'} className="link-terminos-condiciones">
-                  Términos y condiciones
+              {auth.auth ? (
+                <Link to={`/usuarios/cambio-tutor/${userId}`} className="link-menu-sertutor">
+                  SER TUTOR
                 </Link>
-              </div>
-              <div className="link-copyright">
-                <p>© 2021 HACKABLOCK</p>
-              </div>
+              ) : (
+                <Link to={'/ser-tutor'} className="link-menu-sertutor">
+                  SER TUTOR
+                </Link>
+              )}
+            </div>
+            <div>
+              <Link to={'/terminos-y-condiciones'} className="link-terminos-condiciones">
+                Términos y condiciones
+              </Link>
+            </div>
+            <div className="link-copyright">
+              <p>© 2021 HACKABLOCK</p>
             </div>
           </div>
         </div>

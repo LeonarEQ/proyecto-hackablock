@@ -1,42 +1,48 @@
 .contenedor-contacto {
   font-size: 1.5rem;
-  background-color: #0f6ad7;
-  margin-top: auto;
-  width: 900px;
-  top: -20%;
-  left: 25%;
-  height: 100px;
+  background-color: #0f6ad7; /* azul */
+  max-width: 1100px;        /* ancho máximo */
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
   display: flex;
-  text-align: center;
-  column-gap: 8rem;
-  justify-content: center;
-  position: absolute;
-  z-index: 2;
-  color: aliceblue;
-  overflow: hidden;
-}
-.contacto-footer {
-  display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
 }
 
-.iconos-contacto {
-  width: 20px;
-  height: 20px;
-  padding: 10px;
-  color: rgb(255, 255, 255);
-  font-size: 2.5rem;
-  margin: 7px auto;
+.contacto-align {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
 }
+
+.iconos-contacto,
 .iconos-contacto-horario {
-  width: 20px;
-  height: 20px;
-  padding: 8px;
-  font-size: 2.5rem;
-  color: rgb(255, 255, 255);
-
-  margin: 13px auto 18px;
+  font-size: 2.2rem;
+  color: #fff;
 }
+
+.movil,
 .horario {
-  margin-top: -12px;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contenedor-contacto {
+    width: 95%;
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .contacto-align {
+    justify-content: center;
+  }
 }
