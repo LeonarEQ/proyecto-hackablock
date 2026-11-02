@@ -1,7 +1,7 @@
 FROM node:18-alpine AS build
 WORKDIR /app
 COPY frontend/package*.json ./
-RUN npm ci || npm install
+RUN npm ci --legacy-peer-deps
 COPY frontend ./
 RUN npm run build
 
