@@ -2,7 +2,7 @@ name: Build & Push Frontend Image
 
 on:
   push:
-    branches: [master]                  
+    branches: [master]
     paths:
       - 'frontend/**'
       - '.github/workflows/docker-frontend.yml'
@@ -10,9 +10,11 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     permissions:
       contents: read
-      packages: write                   
+      packages: write
+
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -41,6 +43,26 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
-            cd ${{ secrets.VPS_PROJECT_PATH }}
+            set -e
+
+            cd "${{ secrets.VPS_PROJECT_PATH }}"
+
+            echo "Descargando nueva imagen..."
             docker compose pull frontend
-            docker compose up -d --no-deps frontend
+
+            echo "Recreando contenedor..."
+            docker compose up -d --no-deps --force-recreate frontend
+
+            echo "Verificando contenedor..."
+            docker compose ps frontend
+            docker compose images frontend
+
+            EXPECTED=$(docker image inspect ghcr.io/leonareq/hackablock-frontend:latest --format '{{.Id}}')
+            RUNNING=$(docker inspect $(docker compose ps -q frontend) --format '{{.Image}}')
+
+            if [ "$EXPECTED" != "$RUNNING" ]; then
+              echo "ERROR: El contenedor utiliza una imagen incorrecta"
+              exit 1
+            fi
+
+            echo "Frontend actualizado correctamente"
