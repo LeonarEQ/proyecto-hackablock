@@ -5,6 +5,7 @@ const {
   DATABASE_NAME,
   DATABASE_USER,
   DATABASE_PASSWORD,
+  NODE_ENV,
 } = process.env;
 
 const pool = mysql.createPool({
@@ -12,6 +13,9 @@ const pool = mysql.createPool({
   database: DATABASE_NAME,
   user: DATABASE_USER,
   password: DATABASE_PASSWORD,
+  allowPublicKeyRetrieval:
+    NODE_ENV === 'development' &&
+    DATABASE_HOST === '127.0.0.1',
 });
 
 
