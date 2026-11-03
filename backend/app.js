@@ -16,6 +16,10 @@ app.use(express.static('uploads'));
 
 app.use(cors());
 
+app.get('/health', (_req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
 app.use('/', routes());
 
 app.use((err, req, res, next) => {
