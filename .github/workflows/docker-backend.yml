@@ -2,15 +2,15 @@ name: Build & Push Backend Image
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
     paths:
       - "backend/**"
-      - "backend/Dockerfile"
       - ".github/workflows/docker-backend.yml"
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     permissions:
       contents: read
       packages: write
@@ -48,7 +48,7 @@ jobs:
             ghcr.io/${{ env.OWNER_LC }}/hackablock-backend:${{ github.sha }}
           cache-from: type=registry,ref=ghcr.io/${{ env.OWNER_LC }}/hackablock-backend:latest
           cache-to: type=inline
-          
+
       - name: Deploy backend to VPS
         uses: appleboy/ssh-action@v1.2.0
         env:
@@ -59,11 +59,48 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           envs: GHCR_USERNAME,GHCR_TOKEN
+
           script: |
             set -e
-            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USERNAME" --password-stdin
-            cd ${{ secrets.VPS_PROJECT_PATH }}
-            docker compose pull backend
-            docker compose up -d --no-deps backend
 
-          
+            if [ -z "${GHCR_TOKEN:-}" ]; then
+              echo "ERROR: GHCR_TOKEN no configurado"
+              exit 1
+            fi
+
+            echo "Autenticando en GHCR..."
+
+            printf '%s' "$GHCR_TOKEN" | docker login ghcr.io \
+              -u "$GHCR_USERNAME" --password-stdin
+
+            cd "${{ secrets.VPS_PROJECT_PATH }}"
+
+            echo "Descargando nueva imagen..."
+            docker compose pull backend
+
+            echo "Recreando contenedor backend..."
+            docker compose up -d --no-deps --force-recreate backend
+
+            echo "Verificando contenedor..."
+            docker compose ps backend
+            docker compose images backend
+
+            CONTAINER_ID=$(docker compose ps -q backend)
+
+            EXPECTED=$(docker image inspect ghcr.io/leonareq/hackablock-backend:latest --format '{{.Id}}')
+
+            RUNNING=$(docker inspect "$CONTAINER_ID" --format '{{.Image}}')
+
+            if [ "$EXPECTED" != "$RUNNING" ]; then
+              echo "ERROR: El backend utiliza una imagen incorrecta"
+              exit 1
+            fi
+
+            STATUS=$(docker inspect "$CONTAINER_ID" --format '{{.State.Running}}')
+
+            if [ "$STATUS" != "true" ]; then
+              echo "ERROR: El contenedor backend no está funcionando"
+              exit 1
+            fi
+
+            echo "Backend actualizado correctamente"
