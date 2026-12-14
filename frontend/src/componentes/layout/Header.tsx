@@ -54,7 +54,7 @@ const Header: React.FC = () => {
     <Fragment>
       <header>
         <div className="menu-logo">
-          <h1 className="logo-titulo">HACKABLOCK - V3</h1>
+          <h1 className="logo-titulo">HACKABLOCK</h1>
           <Navegacion />
           <div className="botones-perfil">
             {auth.auth && (

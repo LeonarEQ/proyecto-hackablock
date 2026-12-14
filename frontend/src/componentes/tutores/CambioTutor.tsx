@@ -25,14 +25,14 @@ function getModalStyle() {
   };
 }
 
-const useStyles = makeStyles((theme: any) => ({
+const useStyles = makeStyles(({
   paper: {
     position: "absolute",
     width: 450,
     height: 200,
-    backgroundColor: theme.palette.background.paper,
-    boxShadow: theme.shadows[0],
-    padding: theme.spacing(2, 4, 3),
+    backgroundColor: '#fff',
+    boxShadow: '0px 2px 6px rgba(0, 0, 0, 0.1)',
+    padding: '16px',
   },
 }));
 

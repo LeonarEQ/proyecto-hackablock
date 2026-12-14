@@ -9,6 +9,7 @@ frontend/build/
 backend/.env
 frontend/.env
 .env
+.env.example
 
 # Logs
 *.log
