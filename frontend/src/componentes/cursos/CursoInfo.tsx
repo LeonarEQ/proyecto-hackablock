@@ -1,7 +1,7 @@
 import React, { useEffect, useState, Fragment } from 'react';
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import { useParams } from 'react-router-dom';
-import urlAxios from '../config/axios';
+import urlAxios, { mediaUrl } from '../config/axios';
 import CursoFloat from './CursoFloat';
 
 import 'react-tabs/style/react-tabs.css';
@@ -96,7 +96,7 @@ const CursoInfo: React.FC = () => {
           <div className="info-top">
             <div className="contenedor-avatar-tutor">
               <div className="avatar-info">
-                <img src={`/images/${avatar}`} alt={tutor} />
+                <img src={mediaUrl(avatar)} alt={tutor} />
               </div>
               <div className="tutor-info">
                 <span>Tutor:</span>
@@ -154,7 +154,7 @@ const CursoInfo: React.FC = () => {
           <div className="container-imagen-info-bottom">
             <div className="imagen-borde">
               <div className="imagen-curso-info">
-                <img src={`/images/${imagen}`} alt={titulo} />
+                <img src={mediaUrl(imagen)} alt={titulo} />
               </div>
             </div>
 
